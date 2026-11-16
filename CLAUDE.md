@@ -68,4 +68,6 @@ code does not say.
   2026-11-16): fm1-emu's figure is not the budget. `./build.sh fm1song` talks to the real FM-1 (hbdeploy's port).
 - One update of the module on the FM-1 (of five that day) ended in fm1-dock's watchdog during the module's
   start, with both cores on; the restart was fine and it did not happen again with one core. Not explained.
+- A release: the version in `site/esq1.json`, its part in `site/RELEASE.md`, a commit, `./build.sh release`,
+  the tag. Publishing (a push, a GitHub release, fm1-dock's site) is the user's to say, each time.
 - A synthetic keystroke (osascript) does not reach fm1-live's window: use `emu_send.py --play`, or the user.

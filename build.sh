@@ -7,6 +7,7 @@
 #   ./build.sh emu [N..]  tests/emu.py: the module on the emulated FM-1 (all forty programs, or the ones named)
 #   ./build.sh site       the module for passing on: build/site/esq1.dock, with the stand-in waves whatever is in
 #                         rom/, checked to hold none of the ROMs' bytes and to fit a deploy (272 KiB)
+#   ./build.sh release    ./build.sh site, and build/release/esq1-VERSION.dock with its notes (site/RELEASE.md)
 #   ./build.sh fm1        the module for your own FM-1: build/fm1/esq1.dock, with the ESQ-1's wave ROMs alone (with
 #                         the SQ-80's four it is more than a deploy takes); not for passing on
 #   ./build.sh fm1song [N [SONG] | waves | own | stop]   tools/fm1_song.py: a song with the waves it plays to the
@@ -84,6 +85,17 @@ fm1)
     SIZE=$(wc -c < build/fm1/esq1.dock)
     [ "$SIZE" -le 278528 ] || { echo "build.sh fm1: $SIZE bytes, more than a deploy takes (272 KiB)"; exit 1; }
     echo "build/fm1/esq1.dock: $SIZE bytes, the ESQ-1's waves (uv run --with python-rtmidi $DOCK/tools/dock.py deploy build/fm1/esq1.dock)"
+    ;;
+release)
+    VER=$(sed -n 's/.*"version": "\(.*\)",/\1/p' site/esq1.json | head -1)
+    [ -n "$VER" ] || { echo "build.sh release: no version in site/esq1.json"; exit 1; }
+    [ -z "$(git status --porcelain 2>/dev/null)" ] || echo "build.sh release: the tree has changes that are not committed"
+    "$0" site
+    mkdir -p build/release
+    cp build/site/esq1.dock "build/release/esq1-$VER.dock"
+    awk -v v="## $VER" '$0 == v {on = 1; next} /^## / {on = 0} on' site/RELEASE.md > "build/release/esq1-$VER.md"
+    [ -s "build/release/esq1-$VER.md" ] || { echo "build.sh release: site/RELEASE.md has no part for $VER"; exit 1; }
+    echo "build/release/esq1-$VER.dock ($(wc -c < "build/release/esq1-$VER.dock" | tr -d ' ') bytes), its notes esq1-$VER.md; the tag: git tag -a v$VER"
     ;;
 test)
     uv run -q --with numpy tests/check.py

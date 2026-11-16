@@ -266,6 +266,14 @@ on): the real ESQ-1 waves at every power-on, and packs bring the SQ-80's.
 Measured on an FM-1 (fm1-dock 0.9.0, 2026-11-16): The Entertainer 47.5 % of a block at worst, the factory demos
 47 to 55 %, no overrun. fm1-emu says 26 % for the same song: the real thing is slower than the emulator.
 
+## Releases
+
+A release is a tag `vX.Y.Z` and the module `./build.sh site` makes at it. `./build.sh release` builds that, checks
+it, and leaves `build/release/esq1-X.Y.Z.dock` with its notes (`site/RELEASE.md`'s part for the version) for a
+GitHub release; `tools/site_files.py --to DOCK/docs` puts the same module and the page into fm1-dock's site,
+whose catalog entry (`site/esq1.json`) names the version. The module's own number (module.cfg's `version`, what
+the FM-1 lists) goes up when a saved record's layout changes.
+
 ## Not there yet
 
 - the sequencer's recording and editing (it plays the ESQ-1's and SQ-80's files), its MIDI clock in and out;
