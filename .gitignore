@@ -1,0 +1,6 @@
+build/
+__pycache__/
+rom/*.bin
+.DS_Store
+rec/
+rom/*.zip
