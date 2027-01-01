@@ -1168,4 +1168,7 @@ static int init(const hb_host_t *h)
 }
 static void release(void) { esq_all_off(&E); }
 
-HB_DESC = {HB_ABI, "ESQ-1", init, release, note, cc, render, ui, draw, 0, 0, HB_F_SCREEN | HB_F_PANEL | HB_F_DATA, midi, data};
+#ifndef HB_F_DRAW_MIDI
+#define HB_F_DRAW_MIDI 128u                      /* (a fm1-dock before 1.2.1: it does nothing there) */
+#endif
+HB_DESC = {HB_ABI, "ESQ-1", init, release, note, cc, render, ui, draw, 0, 0, HB_F_SCREEN | HB_F_PANEL | HB_F_DATA | HB_F_DRAW_MIDI, midi, data};

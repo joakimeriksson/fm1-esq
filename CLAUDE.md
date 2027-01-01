@@ -15,6 +15,10 @@ code does not say.
 - **Everything that plays is touched by `esq_render()` only.** Notes, controllers and programs come in through
   the event queue and `esq_set_prog()`: the module's `ui()` / `midi()` run in the main loop, `render()` in the
   audio interrupt.
+- Notes on time: fm1-dock hands MIDI over while it draws too, to a module with `HB_F_DRAW_MIDI` (fm1-dock 1.2.1 and later; older
+  ones pass the flag over). So `midi()` and all it calls draws, loads and saves nothing, and what must do that waits for the
+  draw's end. In an fm1-dock checkout `tests/midi_late_test.py MODULE.dock` says how long a note waits with the screen busy
+  (the limit is 8 ms): run it before a release. The rules are in fm1-dock's `docs/RESPONSIVE.md`.
 - An estimate changes only with a reason that is written at the table or constant it is in, and in README.md's
   list. When a measurement of an ESQ-1 (or MAME running its OS) disagrees with the engine, the engine is wrong.
 
